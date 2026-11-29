@@ -27,6 +27,10 @@ if ! [[ "$PATH" =~ "$HOME/.local/bin:$HOME/bin:" ]]; then
 fi
 export PATH
 
+if [ "$OS" = "freebsd" ]; then
+    export CPATH="/usr/local/include${CPATH:+:$CPATH}"
+fi
+
 if [ -d ~/.bashrc.d ]; then
   for rc in ~/.bashrc.d/*; do
     if [ -f "$rc" ]; then

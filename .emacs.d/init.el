@@ -73,6 +73,7 @@
   :mode ("\\.zig\\'" "\\.zon'"))
 
 (use-package lsp-mode
+  :ensure t 
   :hook ((c++-mode . lsp)
          (c-mode . lsp)
          (go-mode . lsp)
@@ -88,7 +89,12 @@
   (add-to-list 'exec-path (expand-file-name "~/.dotnet/tools"))
   (setq lsp-zig-zls-executable "~/.zls/zls")
   (setq lsp-clients-clangd-args '("-j=4" "-background-index" "--log=error" "--clang-tidy" "--enable-config"))
-  (setq lsp-clangd-binary-path "/usr/bin/clangd"))
+  (setq lsp-clangd-binary-path
+        (or (executable-find "clangd")
+            (executable-find "clangd19")
+            (executable-find "clangd18"))))
+  ;; (setq lsp-clangd-binary-path (executable-find "clangd"))
+  ;; (setq lsp-clangd-binary-path "/usr/bin/clangd"))
 
 ;;; For debug: 
 ;;; (setq lsp-log-io t)
